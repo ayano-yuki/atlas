@@ -1,25 +1,41 @@
 # ドキュメント目次
 
-この `docs` は、構成と機能を理解するための文書だけを置いています。
+この `docs/` は、ATLAS の設計意図と運用上の限界を技術者向けに整理したものです。  
+「構成の説明」だけでなく、「何を守れて何が残るか」「どこで破綻しやすいか」までを対象にします。
 
 ## 1. 全体像
 
-- `overview.md`
-- `requirements.md`
+- `overview.md`  
+  このリポジトリの目的、非目標、読み進め方
+- `requirements.md`  
+  機能要件・非機能要件・運用前提
 
 ## 2. 構成
 
-- `architecture.md`
+- `architecture.md`  
+  コンテナ構成、ネットワーク境界、接続フロー、設計トレードオフ
 
 ## 3. 機能
 
-- `features.md`
+- `features.md`  
+  実装済み機能を「目的 / 実装 / 制約 / 検証観点」で整理
 
-## 4. セキュリティ上の前提と限界
+## 4. セキュリティ前提と限界
 
-- `security-model.md`
+- `security-model.md`  
+  脅威モデル、守備範囲、非守備範囲、匿名性の限界
 
-## 5. 動作確認
+## 5. 検証と運用
 
-- `verification.md`
-- `../src/README.md`（詳細手順）
+- `verification.md`  
+  検証手順と判定基準（再現しやすい形で定義）
+- `../src/README.md`  
+  実行コマンド中心の運用手順
+
+## 6. 推奨読了順
+
+1. `overview.md` で対象範囲と前提を確認
+2. `architecture.md` で通信モデルと境界を理解
+3. `features.md` で実装済み防御面を確認
+4. `security-model.md` で限界と残余リスクを把握
+5. `verification.md` で実環境の状態を検証

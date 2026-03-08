@@ -1,6 +1,6 @@
 # ATLAS
 
-Tor Hidden Service (`.onion`) から配信する技術者向けLPを構築するサンプルです。  
+Tor Hidden Service (`.onion`) から配信するLPを構築するサンプルです。  
 違法行為の実行・隠蔽を支援する目的ではありません。
 
 ## 構成
