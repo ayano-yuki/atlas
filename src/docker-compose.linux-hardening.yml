@@ -1,0 +1,12 @@
+services:
+  web:
+    security_opt:
+      - apparmor=atlas-web
+    mem_limit: 128m
+    cpus: 0.50
+
+  tor:
+    security_opt:
+      - apparmor=atlas-tor
+    mem_limit: 256m
+    cpus: 1.00

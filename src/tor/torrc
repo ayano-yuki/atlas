@@ -3,8 +3,10 @@ DataDirectory /var/lib/tor
 
 HiddenServiceDir /var/lib/tor/hidden_service
 HiddenServiceVersion 3
-HiddenServicePort 80 web:80
+HiddenServicePort 80 web:8080
+HiddenServiceNumIntroductionPoints 5
 
+AvoidDiskWrites 1
 SocksPort 0
 ControlPort 0
 Log notice stdout

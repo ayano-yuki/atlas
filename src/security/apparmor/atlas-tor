@@ -1,0 +1,18 @@
+#include <tunables/global>
+
+profile atlas-tor flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  network inet stream,
+  network inet6 stream,
+  deny network raw,
+
+  /usr/bin/tor mr,
+  /etc/tor/** r,
+  /var/lib/tor/** rw,
+  /tmp/** rw,
+  /run/** rw,
+
+  deny /proc/sys/** rwklx,
+  deny /sys/** rwklx,
+}

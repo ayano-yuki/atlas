@@ -1,0 +1,8 @@
+services:
+  web:
+    security_opt:
+      - seccomp=./security/seccomp/web-denylist.json
+
+  tor:
+    security_opt:
+      - seccomp=./security/seccomp/tor-denylist.json
