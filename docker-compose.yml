@@ -1,0 +1,32 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+    networks:
+      - hidden_service
+
+  tor:
+    build:
+      context: ./tor
+    restart: unless-stopped
+    depends_on:
+      - web
+    volumes:
+      - tor-data:/var/lib/tor/hidden_service
+    networks:
+      - hidden_service
+      - tor_outbound
+
+networks:
+  hidden_service:
+    internal: true
+  tor_outbound: {}
+
+volumes:
+  tor-data: {}

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Tor Hidden Service Network Topology</title>
+  <desc id="desc">Client, guard/middle/intro/rendezvous relays, hidden service, and local Docker stack relationship.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0a1220; }
+      .zone { fill: #101b2e; stroke: #284061; stroke-width: 2; rx: 14; }
+      .node { fill: #14243d; stroke: #5aa7ff; stroke-width: 2; rx: 12; }
+      .relay { fill: #1c2e4c; stroke: #5ad1ff; stroke-width: 2; rx: 10; }
+      .service { fill: #112f2a; stroke: #3ee7c2; stroke-width: 2; rx: 12; }
+      .text { fill: #dbe9ff; font-family: 'Segoe UI', 'Noto Sans JP', sans-serif; font-size: 18px; }
+      .small { fill: #a9c3e8; font-family: 'Segoe UI', 'Noto Sans JP', sans-serif; font-size: 14px; }
+      .pathA { stroke: #7cc6ff; stroke-width: 3; fill: none; marker-end: url(#arrowA); }
+      .pathB { stroke: #4de4be; stroke-width: 3; fill: none; marker-end: url(#arrowB); }
+      .label { fill: #0a1220; font-family: 'Segoe UI', 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 700; }
+      .pill { fill: #cbe7ff; rx: 8; }
+      .pillB { fill: #c7ffe9; rx: 8; }
+    </style>
+    <marker id="arrowA" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#7cc6ff" />
+    </marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#4de4be" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="700" />
+
+  <rect class="zone" x="40" y="60" width="330" height="580" />
+  <text class="text" x="60" y="95">Client Side</text>
+
+  <rect class="zone" x="410" y="60" width="370" height="580" />
+  <text class="text" x="430" y="95">Tor Network Relays</text>
+
+  <rect class="zone" x="820" y="60" width="340" height="580" />
+  <text class="text" x="840" y="95">Service Side</text>
+
+  <rect class="node" x="70" y="170" width="270" height="90" />
+  <text class="text" x="90" y="205">Tor Browser / Client</text>
+  <text class="small" x="90" y="233">Builds circuit and resolves .onion</text>
+
+  <rect class="relay" x="470" y="150" width="250" height="70" />
+  <text class="text" x="490" y="193">Guard Relay</text>
+
+  <rect class="relay" x="470" y="260" width="250" height="70" />
+  <text class="text" x="490" y="303">Middle Relay</text>
+
+  <rect class="relay" x="470" y="370" width="250" height="70" />
+  <text class="text" x="490" y="413">Intro Point</text>
+
+  <rect class="relay" x="470" y="500" width="250" height="70" />
+  <text class="text" x="490" y="543">Rendezvous Point</text>
+
+  <rect class="service" x="860" y="180" width="260" height="90" />
+  <text class="text" x="880" y="215">Onion Service (Tor)</text>
+  <text class="small" x="880" y="243">HiddenServicePort 80 -&gt; web:80</text>
+
+  <rect class="service" x="860" y="320" width="260" height="90" />
+  <text class="text" x="880" y="355">Nginx Web Container</text>
+  <text class="small" x="880" y="383">Serves static index.html</text>
+
+  <rect class="service" x="860" y="460" width="260" height="90" />
+  <text class="text" x="880" y="495">Hidden Service Key</text>
+  <text class="small" x="880" y="523">Persisted in Docker volume</text>
+
+  <path class="pathA" d="M340 215 C390 215, 430 185, 470 185" />
+  <path class="pathA" d="M595 220 C595 235, 595 245, 595 260" />
+  <path class="pathA" d="M595 330 C595 345, 595 355, 595 370" />
+  <path class="pathA" d="M595 440 C595 465, 595 475, 595 500" />
+  <path class="pathB" d="M720 535 C785 535, 815 240, 860 225" />
+  <path class="pathB" d="M990 270 C990 285, 990 305, 990 320" />
+
+  <rect class="pill" x="355" y="140" width="122" height="24" />
+  <text class="label" x="365" y="157">Client circuit</text>
+
+  <rect class="pillB" x="740" y="510" width="145" height="24" />
+  <text class="label" x="750" y="527">Rendezvous link</text>
+
+  <text class="small" x="70" y="620">Notes: No direct IP exposure between client and service. Security still depends on endpoint behavior and operational discipline.</text>
+</svg>

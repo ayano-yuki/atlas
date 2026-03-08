@@ -1,0 +1,11 @@
+RunAsDaemon 0
+DataDirectory /var/lib/tor
+
+HiddenServiceDir /var/lib/tor/hidden_service
+HiddenServiceVersion 3
+HiddenServicePort 80 web:80
+
+SocksPort 0
+ControlPort 0
+Log notice stdout
+SafeLogging 1
