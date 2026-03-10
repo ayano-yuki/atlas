@@ -62,3 +62,10 @@ docker compose -f src/docker-compose.yml down -v
 - `web` のアクセスログを無効化し、レスポンスヘッダを最小化
 
 この設定でも法執行リスクはゼロになりません。理由は `docs/security-model.md` を参照してください。
+
+## ドキュメント
+
+- 全体目次: `docs/README.md`
+- 構成・機能・限界の解説: `docs/`
+- 実行手順（Compose中心）: `src/README.md`
+- 監査/検証スクリプト一覧: `src/scripts/README.md`

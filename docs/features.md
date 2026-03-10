@@ -1,5 +1,7 @@
 # 機能一覧
 
+用語が不明な場合は `overview.md` の「最小用語集」を先に参照してください。
+
 このページでは、現在の構成で何ができるかを機能単位で整理します。
 
 ## 1. Hidden Service 配信
@@ -144,3 +146,10 @@
 
 - 本機能群は「防御面の改善」であり「匿名性の保証」ではない
 - 詳細な前提と限界は `security-model.md` を参照
+
+## 関連ドキュメント
+
+- 設計思想と全体像: `overview.md`
+- 構成設計と境界: `architecture.md`
+- 日常運用と監査: `operations-runbook.md`
+- 障害時の対応: `troubleshooting.md`

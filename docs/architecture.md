@@ -1,5 +1,7 @@
 # Architecture
 
+先に `overview.md` の「はじめて触る人向け 5分導線」と「最小用語集」を読むと、このページの用語を追いやすくなります。
+
 ## 構成要素
 
 - `web`: `nginxinc/nginx-unprivileged` で静的ページを配信
@@ -88,3 +90,10 @@
 
 - 本構成が強いのは「公開面の縮小」と「直接露出の回避」
 - 本構成だけで解決できないのは「運用者の行動相関」と「法的証拠連結」
+
+## 関連ドキュメント
+
+- 機能と制約の一覧: `features.md`
+- セキュリティ前提と限界: `security-model.md`
+- 運用手順: `operations-runbook.md`
+- 障害時の詳細切り分け: `troubleshooting.md`
